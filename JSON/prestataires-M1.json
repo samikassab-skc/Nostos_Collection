@@ -1,0 +1,14 @@
+{
+    "propertyId": "M1",
+    "dateCreation": "2026-11-29T05:47:31.403Z",
+    "prestataires": [
+        {
+            "civilite": "M.",
+            "nom": "Kassab",
+            "prenom": "Sami",
+            "fonction": "Chef à domicile",
+            "email": "sami.kassab@gmail.com",
+            "telephone": "0652407192"
+        }
+    ]
+}

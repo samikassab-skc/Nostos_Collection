@@ -1,0 +1,19 @@
+{
+    "dateCreation": "2026-11-29T05:50:21.872Z",
+    "ville": "MONTPELLIER",
+    "bienImmobilier": "Casa de la Luz",
+    "codeBienImmobilier": "M1",
+    "adresseBienImmobilier": "185 Rue Jean Segondy",
+    "conciergerie": {
+        "nom": "Occitanie Home Services",
+        "email": "aaa.bbb@gmail.com",
+        "telephone": "0652407192",
+        "code": "CONMON1"
+    },
+    "proprietaire": {
+        "nom": "Jean Dupont",
+        "email": "sami.kassab@mositouch.com",
+        "telephone": "0652407192",
+        "code": "PROMON1"
+    }
+}
