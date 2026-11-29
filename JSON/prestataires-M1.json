@@ -1,12 +1,31 @@
 {
     "propertyId": "M1",
-    "dateCreation": "2026-11-29T05:47:31.403Z",
+    "dateCreation": "2026-11-29T06:38:39.272Z",
     "prestataires": [
         {
+            "providerId": "CHEF001",
             "civilite": "M.",
-            "nom": "Kassab",
-            "prenom": "Sami",
+            "nom": "AAAA",
+            "prenom": "aaaa",
             "fonction": "Chef à domicile",
+            "email": "sami.kassab@gmail.com",
+            "telephone": "0652407192"
+        },
+        {
+            "providerId": "SOM1",
+            "civilite": "M.",
+            "nom": "BBBB",
+            "prenom": "bbbb",
+            "fonction": "Dégustation de vins",
+            "email": "sami.kassab@gmail.com",
+            "telephone": "0652407192"
+        },
+        {
+            "providerId": "COIF1",
+            "civilite": "M.",
+            "nom": "CCC",
+            "prenom": "ccc",
+            "fonction": "Coiffure",
             "email": "sami.kassab@gmail.com",
             "telephone": "0652407192"
         }
