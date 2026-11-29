@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration Prestataires M1</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(
+        rgba(0,18,58,0.55),
+        rgba(0,18,58,0.85)
+    );
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:30px 20px 60px;
+}
+
+.card{
+    background:rgba(255,255,255,0.10);
+    backdrop-filter:blur(15px);
+    border-radius:24px;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    color:#ffd890;
+    margin-bottom:30px;
+}
+
+.actions{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.btn{
+    padding:14px 24px;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-add{
+    background:#ffd890;
+    color:#00123a;
+}
+
+.btn-save{
+    width:100%;
+    margin-top:30px;
+    background:white;
+    color:#00123a;
+}
+
+.provider{
+    margin-top:25px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.provider-title{
+    color:#ffd890;
+    margin-bottom:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    color:#ffd890;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    color:#00123a;
+}
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+}
+
+.footer img{
+    width:70px;
+    border-radius:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>👥 Configuration Prestataires M1</h1>
+
+        <div class="form-group">
+            <label>Property ID</label>
+            <input
+                type="text"
+                id="propertyId"
+                placeholder="Ex : M1, VILLA001, CANNES-01..."
+            >
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-add"
+                    onclick="ajouterPrestataire()">
+                ➕ Ajouter un prestataire
+            </button>
+        </div>
+
+        <div id="providersContainer"></div>
+
+        <button class="btn btn-save"
+                onclick="enregistrerPrestataires()">
+            ✅ Valider la saisie
+        </button>
+
+    </div>
+
+    <div class="footer">
+        <img src="icon-192.png" alt="Nostos Collection">
+        <p>Nostos Collection</p>
+    </div>
+
+</div>
+
+<script>
+
+let compteurPrestataires = 0;
+
+function ajouterPrestataire(){
+
+    compteurPrestataires++;
+
+    const container =
+        document.getElementById('providersContainer');
+
+    const bloc = document.createElement('div');
+
+    bloc.className = 'provider';
+
+    bloc.innerHTML = `
+        <div class="provider-title">
+            Prestataire ${compteurPrestataires}
+        </div>
+
+        <div class="form-group">
+            <label>Civilité</label>
+            <select class="civilite">
+                <option>M.</option>
+                <option>Mme</option>
+                <option>Mlle</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nom</label>
+            <input type="text" class="nom">
+        </div>
+
+        <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" class="prenom">
+        </div>
+
+        <div class="form-group">
+            <label>Fonction</label>
+            <select class="fonction">
+                <option value="">
+                    -- Sélectionner une fonction --
+                </option>
+                <option>Babysitter</option>
+                <option>Chauffeur à la journée</option>
+                <option>Chef à domicile</option>
+                <option>Coach sportif</option>
+                <option>Coiffure</option>
+                <option>Cours de cuisine</option>
+                <option>Cours de mixologie</option>
+                <option>Cours de Yoga, pilates ou méditation</option>
+                <option>Décoration d'occasion</option>
+                <option>Dégustation de vins</option>
+                <option>Magicien</option>
+                <option>Manicure & Pédicure</option>
+                <option>Massage</option>
+                <option>Toilettage canin</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="email">
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" class="telephone">
+        </div>
+    `;
+
+    container.appendChild(bloc);
+}
+
+async function enregistrerPrestataires(){
+
+    const propertyId =
+        document.getElementById("propertyId")
+        .value
+        .trim();
+
+    if(propertyId === ""){
+        alert("Veuillez saisir un Property ID.");
+        return;
+    }
+
+    const prestataires = [];
+
+    document
+        .querySelectorAll(".provider")
+        .forEach(function(bloc){
+
+            prestataires.push({
+
+                civilite:
+                    bloc.querySelector(".civilite").value,
+
+                nom:
+                    bloc.querySelector(".nom").value,
+
+                prenom:
+                    bloc.querySelector(".prenom").value,
+
+                fonction:
+                    bloc.querySelector(".fonction").value,
+
+                email:
+                    bloc.querySelector(".email").value,
+
+                telephone:
+                    bloc.querySelector(".telephone").value
+            });
+        });
+
+    if(prestataires.length === 0){
+
+        alert(
+            "Veuillez ajouter au moins un prestataire."
+        );
+
+        return;
+    }
+
+    const donnees = {
+
+        propertyId: propertyId,
+
+        dateCreation:
+            new Date().toISOString(),
+
+        prestataires: prestataires
+    };
+
+    try {
+
+        const handle =
+            await window.showSaveFilePicker({
+
+                suggestedName:
+                    "prestataires-" +
+                    propertyId +
+                    ".json",
+
+                types:[{
+                    description:"JSON",
+                    accept:{
+                        "application/json":[".json"]
+                    }
+                }]
+            });
+
+        const writable =
+            await handle.createWritable();
+
+        await writable.write(
+            JSON.stringify(
+                donnees,
+                null,
+                4
+            )
+        );
+
+        await writable.close();
+
+        alert(
+            "Le fichier prestataires-" +
+            propertyId +
+            ".json a été enregistré."
+        );
+
+    }
+    catch(error){
+        console.error(error);
+    }
+}
+
+ajouterPrestataire();
+
+</script>
+
+</body>
+</html>

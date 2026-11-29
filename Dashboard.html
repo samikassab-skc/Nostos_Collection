@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Nostos Collection</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(
+        rgba(0,18,58,0.55),
+        rgba(0,18,58,0.85)
+    );
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:30px 20px 60px;
+}
+
+.card{
+    background:rgba(255,255,255,0.10);
+    backdrop-filter:blur(15px);
+    border-radius:24px;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    color:#ffd890;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    color:#ffd890;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    color:#00123a;
+}
+
+.btn{
+    width:100%;
+    margin-top:20px;
+    padding:14px 24px;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    background:white;
+    color:#00123a;
+}
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+}
+
+.footer img{
+    width:70px;
+    border-radius:15px;
+}
+
+.footer p{
+    margin-top:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🏡 Dashboard Nostos Collection</h1>
+
+        <div class="form-group">
+            <label>Ville</label>
+            <input type="text" id="ville">
+        </div>
+
+        <div class="form-group">
+            <label>Bien immobilier</label>
+            <input type="text" id="bienImmobilier">
+        </div>
+
+        <div class="form-group">
+            <label>Code du bien immobilier</label>
+            <input type="text" id="codeBien">
+        </div>
+
+        <div class="form-group">
+            <label>Adresse du bien immobilier</label>
+            <input type="text" id="adresseBien">
+        </div>
+
+        <div class="form-group">
+            <label>Nom de la conciergerie</label>
+            <input type="text" id="nomConciergerie">
+        </div>
+
+        <div class="form-group">
+            <label>Email de la conciergerie</label>
+            <input type="email" id="emailConciergerie">
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone de la conciergerie</label>
+            <input type="tel" id="telephoneConciergerie">
+        </div>
+
+        <div class="form-group">
+            <label>Code de la conciergerie</label>
+            <input type="text" id="codeConciergerie">
+        </div>
+
+        <div class="form-group">
+            <label>Nom du propriétaire</label>
+            <input type="text" id="nomProprietaire">
+        </div>
+
+        <div class="form-group">
+            <label>Email du propriétaire</label>
+            <input type="email" id="emailProprietaire">
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone du propriétaire</label>
+            <input type="tel" id="telephoneProprietaire">
+        </div>
+
+        <div class="form-group">
+            <label>Code du propriétaire</label>
+            <input type="text" id="codeProprietaire">
+        </div>
+
+        <button class="btn" onclick="enregistrerDashboard()">
+            ✅ Valider la saisie
+        </button>
+
+    </div>
+
+    <div class="footer">
+        <img src="icon-192.png" alt="Nostos Collection">
+        <p>Nostos Collection</p>
+    </div>
+
+</div>
+
+<script>
+
+async function enregistrerDashboard(){
+
+    const donnees = {
+
+        dateCreation: new Date().toISOString(),
+
+        ville: document.getElementById('ville').value,
+
+        bienImmobilier: document.getElementById('bienImmobilier').value,
+
+        codeBienImmobilier: document.getElementById('codeBien').value,
+
+        adresseBienImmobilier: document.getElementById('adresseBien').value,
+
+        conciergerie: {
+            nom: document.getElementById('nomConciergerie').value,
+            email: document.getElementById('emailConciergerie').value,
+            telephone: document.getElementById('telephoneConciergerie').value,
+            code: document.getElementById('codeConciergerie').value
+        },
+
+        proprietaire: {
+            nom: document.getElementById('nomProprietaire').value,
+            email: document.getElementById('emailProprietaire').value,
+            telephone: document.getElementById('telephoneProprietaire').value,
+            code: document.getElementById('codeProprietaire').value
+        }
+    };
+
+    try {
+
+        const handle =
+            await window.showSaveFilePicker({
+                suggestedName: "dashboard.json",
+                types: [{
+                    description: "JSON",
+                    accept: {
+                        "application/json": [".json"]
+                    }
+                }]
+            });
+
+        const writable = await handle.createWritable();
+
+        await writable.write(
+            JSON.stringify(
+                donnees,
+                null,
+                4
+            )
+        );
+
+        await writable.close();
+
+        alert(
+            "Le fichier dashboard.json a été enregistré."
+        );
+
+    }
+    catch(error){
+        console.error(error);
+    }
+}
+
+</script>
+
+</body>
+</html>
