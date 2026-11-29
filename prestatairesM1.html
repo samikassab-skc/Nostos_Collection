@@ -258,26 +258,29 @@ async function enregistrerPrestataires(){
         .querySelectorAll(".provider")
         .forEach(function(bloc){
 
-            prestataires.push({
+        prestataires.push({
 
-                civilite:
-                    bloc.querySelector(".civilite").value,
+    providerId:
+        bloc.querySelector(".providerId").value,
 
-                nom:
-                    bloc.querySelector(".nom").value,
+    civilite:
+        bloc.querySelector(".civilite").value,
 
-                prenom:
-                    bloc.querySelector(".prenom").value,
+    nom:
+        bloc.querySelector(".nom").value,
 
-                fonction:
-                    bloc.querySelector(".fonction").value,
+    prenom:
+        bloc.querySelector(".prenom").value,
 
-                email:
-                    bloc.querySelector(".email").value,
+    fonction:
+        bloc.querySelector(".fonction").value,
 
-                telephone:
-                    bloc.querySelector(".telephone").value
-            });
+    email:
+        bloc.querySelector(".email").value,
+
+    telephone:
+        bloc.querySelector(".telephone").value
+});
         });
 
     if(prestataires.length === 0){
